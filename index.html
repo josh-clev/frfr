@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140d10">
+  <title>Slow Burn</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="cards.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a href="./index.html">Slow Burn</a>
+      <button id="end" class="quiet" type="button" hidden>End game</button>
+    </header>
+    <aside id="debug-menu" class="debug-menu" hidden>
+      <label for="debug-stage">Debug stage</label>
+      <select id="debug-stage">
+        <option value="0">Glow</option>
+        <option value="1">Ember</option>
+        <option value="2">Heat</option>
+        <option value="3">Inferno</option>
+      </select>
+      <button id="debug-jump" class="secondary" type="button">Go to stage</button>
+    </aside>
+    <main id="app"></main>
+  </div>
+  <dialog id="end-dialog">
+    <h2>End the game?</h2>
+    <p>This session’s flames and cards will be cleared.</p>
+    <form method="dialog" class="actions">
+      <button value="cancel" class="secondary" autofocus>Keep playing</button>
+      <button value="end" class="primary">End game</button>
+    </form>
+  </dialog>
+  <template id="setup">
+    <section class="setup">
+      <div class="intro">
+        <div class="ornament" aria-hidden="true"><i class="flame"></i></div>
+        <p class="eyebrow">A game for two adults</p>
+        <h1>Slow <em>Burn.</em></h1>
+        <p>Take turns. Collect flames. See how long you can make it last.</p>
+      </div>
+      <form id="settings" class="panel">
+        <h2>Set the pace</h2>
+        <div class="names">
+          <label>Player one<input name="first" maxlength="24" autocomplete="off" placeholder="Name"></label>
+          <label>Player two<input name="second" maxlength="24" autocomplete="off" placeholder="Name"></label>
+        </div>
+        <div class="names details">
+          <label>Player one’s gender<select name="firstGender"><option value="woman">Woman</option><option value="man">Man</option></select></label>
+          <label>Player two’s gender<select name="secondGender"><option value="woman">Woman</option><option value="man">Man</option></select></label>
+          <label>Starting location<select name="location"><option>Bed</option><option selected>Couch</option><option>Floor</option></select></label>
+        </div>
+        <fieldset>
+          <legend>How quickly should it heat up?</legend>
+          <div class="choices">
+            <label><input type="radio" name="pace" value="slow"><span>Slow</span></label>
+            <label><input type="radio" name="pace" value="steady" checked><span>Steady</span></label>
+            <label><input type="radio" name="pace" value="quick"><span>Quick</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What’s within reach?</legend>
+          <div class="choices items">
+            <label><input type="checkbox" name="item" value="blindfold"><span>Blindfold</span></label>
+            <label><input type="checkbox" name="item" value="oil"><span>Massage oil</span></label>
+            <label><input type="checkbox" name="item" value="drinks"><span>Drinks</span></label>
+            <label><input type="checkbox" name="item" value="lube"><span>Intimate lube</span></label>
+          </div>
+        </fieldset>
+        <details class="advanced-settings">
+          <summary>Advanced settings</summary>
+          <fieldset class="names">
+            <legend>Flames needed for each transition</legend>
+            <label>Glow to Ember<input type="number" name="flameSteps" min="0" max="99" step="1" required></label>
+            <label>Ember to Heat<input type="number" name="flameSteps" min="1" max="99" step="1" required></label>
+            <label>Heat to Inferno<input type="number" name="flameSteps" min="1" max="99" step="1" required></label>
+            <label>Inferno to finale<input type="number" name="flameSteps" min="1" max="99" step="1" required></label>
+          </fieldset>
+        </details>
+        <button class="primary wide" type="submit">Begin the game <span aria-hidden="true">↗</span></button>
+        <p class="fine">Play only while you both want to. Either of you can pass or stop at any time.</p>
+      </form>
+    </section>
+  </template>
+</body>
+</html>
